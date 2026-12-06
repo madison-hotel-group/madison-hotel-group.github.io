@@ -63,7 +63,7 @@ input[type=range]{width:min(420px,40vw);accent-color:var(--gold)}
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
 <script>
-const N=402, src=i=>'p/'+String(i).padStart(3,'0')+'.webp';
+const N=402, src=i=>'p/'+String(i).padStart(3,'0')+'.webp', zsrc=i=>(i>=2&&i<=400?'z/':'p/')+String(i).padStart(3,'0')+'.webp';
 const book=document.getElementById('book');
 for(let i=0;i<N;i++){const d=document.createElement('div');d.className='page';if(i===0||i===N-1)d.dataset.density='hard';
   const im=document.createElement('img');im.alt='';im.dataset.src=src(i);im.decoding='async';d.appendChild(im);book.appendChild(d);}
@@ -92,8 +92,8 @@ const Z=document.getElementById('zoom'),ZI=document.getElementById('zinner');let
 function spread(){const c=pf.getCurrentPageIndex();if(pf.getOrientation()!=='landscape'||c===0||c===N-1)return [c];const l=c%2?c:c-1;return [l,l+1];}
 function openZoom(){const s=spread();ZI.innerHTML='';
   const W=window.innerWidth*.94,H=window.innerHeight*.86, per=Math.min(W/s.length,H/0.7);
-  s.forEach(i=>{const im=new Image();im.src=src(i);im.style.width=per+'px';ZI.appendChild(im);});
-  Z.classList.add('on');pz&&pz.destroy();pz=Panzoom(ZI,{maxScale:6,minScale:0.8,step:.35,cursor:'grab'});
+  s.forEach(i=>{const im=new Image();im.src=src(i);const hi=new Image();hi.onload=()=>{im.src=hi.src};hi.src=zsrc(i);im.style.width=per+'px';ZI.appendChild(im);});
+  Z.classList.add('on');pz&&pz.destroy();pz=Panzoom(ZI,{maxScale:8,minScale:0.8,step:.35,cursor:'grab'});
   Z.onwheel=e=>{e.preventDefault();pz.zoomWithWheel(e);};}
 function closeZoom(){Z.classList.remove('on');pz&&pz.destroy();pz=null;}
 document.getElementById('bz').onclick=openZoom;
